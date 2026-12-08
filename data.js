@@ -56,8 +56,8 @@ export const experience = [
     period: "Sep 2025 – Present",
     place: "New York, NY",
     bullets: [
-      "Manufacturing small precision components for the FSAE car on CNC mills.",
-      "Analyzing camber, caster, and toe on the Dynamics team to optimize suspension geometry and handling.",
+      "Fabricating the nose cone and ergo jig using carbon fiber molding and CNC machining.",
+      "Redesigned a suspension rod in SolidWorks to cut unsprung mass while raising torsional stiffness; validated with first principles and FEA.",
     ],
     projects: ["fsae-suspension", "fsae-nosecone"],
   },
@@ -68,7 +68,7 @@ export const experience = [
     place: "New York, NY",
     bullets: [
       "Developing the gearbox for an electronic regulator feed-system valve on a hybrid rocket engine running liquid oxygen.",
-      "Designed the structural linkage of a tendon-driven robotic hand exoskeleton for space suit integration; iterated tendon routing across prototypes to improve grip force and dexterity performance.",
+      "Designed and fabricated the structural linkage of a tendon-driven robotic hand exoskeleton for space suit integration; tendon-routing iterations raised grip force 25% and cut dexterity task time 15%.",
     ],
     projects: ["ereg-gearbox", "roboglove"],
   },
@@ -78,7 +78,7 @@ export const experience = [
     period: "Sep 2026 – Present",
     place: "New York, NY",
     bullets: [
-      "Designed the frame and a rotatable camera mount for a quadcopter in Onshape; 3D printed a prototype to check fit and stiffness.",
+      "Designed the frame, arms, propellers, and a snake-style payload mechanism for a quadcopter in Onshape; 3D printed a prototype arm and props to check fit and stiffness.",
     ],
     projects: ["quadcopter"],
   },
