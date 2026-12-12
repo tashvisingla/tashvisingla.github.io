@@ -24,19 +24,21 @@ export const person = {
 
 export const coursework = [
   "Thermodynamics",
-  "Solid Mechanics",
-  "Space Flight Mechanics",
+  "Mechanics of Solids",
   "Ordinary Differential Equations",
-  "Fluid Mechanics",
+  "Multivariable Calculus",
+  "Machining",
+  "Python",
+  "Physics I, II, & III",
 ];
 
 export const skills = {
   "CAD / Manufacturing": [
-    "SolidWorks", "Onshape", "FEA Simulation", "DFM", "Structural Analysis",
-    "3D Printing", "Laser Cutting", "CNC",
+    "CAD", "FEA Simulation", "DFM", "Structural Analysis",
+    "3D Printing", "Laser Cutting", "CNC", "Manual Lathe",
   ],
   "Programming & Tools": [
-    "Python", "Java", "SQL", "R", "Excel", "Mission Planner", "OpenRocket", "Arduino",
+    "Python", "Java", "SQL", "R Programming", "Excel Programming", "Mission Planner", "OpenRocket", "Arduino",
   ],
 };
 
@@ -47,7 +49,7 @@ export const experience = [
     period: "Jun 2026 – Sep 2026",
     place: "Houston, TX",
     bullets: [
-      "Engineered a custom lithium-sulfur battery pack with a 100% improvement in Wh/kg at equivalent weight, validated through qualification and flight testing.",
+      "Engineered and prototyped a custom lithium-sulfur battery pack with a 100% improvement in Wh/kg at equivalent weight, validated through qualification and flight testing.",
       "Designed structural mounting, wiring, and connector integration for the pack's electronics assembly, laid out around thermal and safety constraints.",
     ],
     projects: ["li-s-battery"],
@@ -80,7 +82,7 @@ export const experience = [
     period: "Sep 2026 – Present",
     place: "New York, NY",
     bullets: [
-      "Designed the frame, arms, and propellers for a quadcopter in Onshape; 3D printed a prototype arm and props to check fit and stiffness.",
+      "Modified a HawksWork F450 quadcopter frame in Onshape, hollowing the arms with a crisscross internal pattern to cut weight; 3D printed a prototype arm and props to check fit and stiffness.",
     ],
     projects: ["quadcopter"],
   },
@@ -389,24 +391,25 @@ export const projects = [
   {
     id: "quadcopter",
     title: "Quadcopter",
-    subtitle: "Frame, arms, props, and camera mount",
+    subtitle: "Lightweighting a HawksWork F450 frame, plus a camera mount",
     kind: "Team",
     icon: "drone",
     drawing: "assets/drawings/quadcopter.svg",
     thumb: "assets/drawings/quadcopter.svg",
     views: [{ label: "Concept drawing", drawing: "assets/drawings/quadcopter.svg" }, { label: "Camera mount · 3D", model: "camera-mount-fixed" }],
     org: "Columbia Robotics · Drones",
-    role: "Mechanical design",
+    role: "Frame modification and mechanical design",
     dates: "Sep 2026 – Present",
-    tags: ["Onshape", "3D printing", "Camera mount"],
-    summary: "Designed the frame, arms, and propellers for a quadcopter in Onshape.",
-    tasks: ["Design the frame, arms, and propellers for a quadcopter."],
+    tags: ["Onshape", "3D printing", "F450", "Camera mount"],
+    summary: "Modified a HawksWork F450 quadcopter frame in Onshape, starting from the existing frame, arm, and propeller CAD. I hollowed out the arms with a crisscross internal pattern to cut weight, and 3D printed a prototype arm and propellers to check fit and stiffness before the full build.",
+    tasks: ["Reduce the weight of the F450 frame's arms, and settle fit and stiffness questions on printed hardware before the full build."],
     actions: [
-      "Designed the frame, arms, and propellers in Onshape.",
+      "Started from the existing CAD of the F450 frame, arms, and propellers in Onshape.",
+      "Hollowed out the arms and added a crisscross internal pattern to reduce weight.",
       "3D printed a prototype arm and propellers to check fit and stiffness.",
     ],
-    results: ["Printed prototype parts confirmed fit and stiffness before the full build."],
-    specs: [["CAD", "Onshape"], ["Prototype", "Printed arm + props"], ["Camera mount", "Fixed 25° uptilt, TPU-isolated"]],
+    results: ["Fit and stiffness were checked on printed hardware before the full build."],
+    specs: [["Base frame", "HawksWork F450"], ["CAD", "Onshape"], ["Modification", "Hollow arms, crisscross internal pattern"], ["Prototype", "Printed arm + props"], ["Camera mount", "Fixed 25° uptilt, TPU-isolated"]],
     process: [
       {
         title: "Camera mount",
