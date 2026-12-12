@@ -23,7 +23,7 @@ $("#titleblock").innerHTML = `
     <a class="tb__resume" href="${esc(person.resume)}" target="_blank" rel="noopener">Resume <b>PDF ↗</b></a></div>`;
 
 $("#about-text").textContent =
-  "I'm a mechanical engineering student at Columbia with a minor in aerospace. Most of my time goes into building things that fly, move, or carry load: a gearbox for a liquid-oxygen hybrid rocket's feed valve, a tendon-driven hand exoskeleton for space suits, suspension and carbon fiber parts for Formula SAE, and quadcopters. This past summer at Zeta Energy I designed a lithium-sulfur battery pack that doubled energy density at the same weight.";
+  "I'm a mechanical engineering student at Columbia with a minor in aerospace. Most of my time goes into building things that fly, move, or carry load: a motor and spur gear actuator for a liquid-oxygen hybrid rocket's feed valve, a tendon-driven hand exoskeleton for space suits, a suspension rod for Formula SAE, and a quadcopter. This past summer at Zeta Energy I designed a lithium-sulfur battery pack that doubled energy density at the same weight.";
 
 $("#about-edu").innerHTML = `
   <p class="eyebrow">Education</p>
