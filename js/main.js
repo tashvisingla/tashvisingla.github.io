@@ -1,4 +1,4 @@
-import { person, experience, projects, skills, coursework } from "./data.js";
+import { person, experience, projects, skills, coursework } from "./data.js?v=20261212a";
 import { icon } from "./icons.js";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -23,7 +23,7 @@ $("#titleblock").innerHTML = `
     <a class="tb__resume" href="${esc(person.resume)}" target="_blank" rel="noopener">Resume <b>PDF ↗</b></a></div>`;
 
 $("#about-text").textContent =
-  "I'm a mechanical engineering student at Columbia with a minor in aerospace. I design and build hardware that has to meet real requirements: a motor and spur gear actuator for the liquid-oxygen feed valve of a hybrid rocket engine, a lithium-sulfur battery pack that doubled energy density at the same weight, a tendon-driven hand exoskeleton for space suits, and a lightweighted quadcopter frame.";
+  "I'm a mechanical engineering student at Columbia with a minor in aerospace. Most of my time goes into building things that fly, move, or carry load: a motor and spur gear actuator for a liquid-oxygen hybrid rocket's feed valve, a tendon-driven hand exoskeleton for space suits, a suspension rod for Formula SAE, and a quadcopter. This past summer at Zeta Energy I designed a lithium-sulfur battery pack that doubled energy density at the same weight.";
 
 $("#about-edu").innerHTML = `
   <p class="eyebrow">Education</p>
@@ -59,28 +59,19 @@ let filter = "All";
 function renderGrid() {
   $("#filters").innerHTML = kinds.map((k) =>
     `<button role="tab" aria-selected="${k === filter}" class="${k === filter ? "on" : ""}" data-k="${k}">${k}</button>`).join("");
-  const num = (p) => String(projects.indexOf(p) + 1).padStart(2, "0");
-  const card = (p, feat) => `
-      <a class="card${feat ? " card--featured" : ""}" href="#project-${p.id}">
-        <div class="card__art${p.thumb ? " card__art--img" : ""}">${p.thumb ? `<img src="${esc(p.thumb)}" alt="${esc(p.title)} CAD" loading="lazy" />` : icon(p.icon)}<span class="card__no mono">${num(p)}</span></div>
+  $("#project-grid").innerHTML = projects
+    .filter((p) => filter === "All" || p.kind === filter)
+    .map((p, i) => `
+      <a class="card${p.featured && filter === "All" ? " card--featured" : ""}" href="#project-${p.id}">
+        <div class="card__art${p.thumb ? " card__art--img" : ""}">${p.thumb ? `<img src="${esc(p.thumb)}" alt="${esc(p.title)} CAD" loading="lazy" />` : icon(p.icon)}<span class="card__no mono">${String(projects.indexOf(p) + 1).padStart(2, "0")}</span></div>
         <div class="card__body">
           <p class="eyebrow">${esc(p.kind)}</p>
           <h3>${esc(p.title)}</h3>
-          <p class="card__sub">${esc(p.subtitle)}</p>${feat ? `<p class="card__sum">${esc(p.summary)}</p>` : ""}
+          <p class="card__sub">${esc(p.subtitle)}</p>${p.featured && filter === "All" ? `<p class="card__sum">${esc(p.summary)}</p>` : ""}
           <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
           <span class="card__open mono">View project →</span>
         </div>
-      </a>`;
-  const row = (p) => `<li><a class="mrow" href="#project-${p.id}"><span class="mono mrow__no">${num(p)}</span><strong>${esc(p.title)}</strong><span class="mrow__sub">${esc(p.subtitle)}</span><span class="mrow__tags mono">${p.tags.slice(0, 3).map(esc).join(" · ")}</span><span class="mono mrow__go">→</span></a></li>`;
-  if (filter !== "All") {
-    $("#project-grid").innerHTML = `<div class="grid">${projects.filter((p) => p.kind === filter).map((p) => card(p, false)).join("")}</div>`;
-    return;
-  }
-  const feat = projects.filter((p) => p.featured), mid = projects.filter((p) => !p.featured && !p.minor), minor = projects.filter((p) => p.minor);
-  $("#project-grid").innerHTML =
-    `<div class="grid grid--feat">${feat.map((p) => card(p, true)).join("")}</div>` +
-    `<div class="grid">${mid.map((p) => card(p, false)).join("")}</div>` +
-    (minor.length ? `<p class="eyebrow minor__h">Additional projects</p><ul class="minor">${minor.map(row).join("")}</ul>` : "");
+      </a>`).join("");
 }
 $("#filters").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
@@ -120,8 +111,6 @@ function renderPage(p) {
   $("#d-meta").innerHTML = [["Organization", p.org], ["Role", p.role], ["Dates", p.dates]]
     .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
   $("#d-summary").textContent = p.summary;
-  $("#d-stats").innerHTML = (p.stats || []).map(([n, l]) => `<div><strong>${esc(n)}</strong><span>${esc(l)}</span></div>`).join("");
-  $("#d-stats").hidden = !p.stats?.length;
   $("#d-tags").innerHTML = p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("");
   $("#d-tar").innerHTML = [["Tasks", p.tasks], ["Actions", p.actions], ["Results", p.results]]
     .filter(([, v]) => v?.length).map(([h, v]) => `<div class="tar__col${h === "Results" ? " tar__col--res" : ""}"><h2 class="page__h">${h}</h2>${list(v)}</div>`).join("");
@@ -152,7 +141,7 @@ function showView(v) {
     box.classList.add("is-drawing"); ++loadToken;
     $("#drawing img").src = v.drawing;
     $("#d-parts-wrap").hidden = true;
-    $("#d-note").textContent = v.note ?? "";
+    $("#d-note").textContent = "◇ Concept illustration. Project CAD coming soon.";
     viewer?.setAutoRotate(false);
   } else if (v?.model) {
     box.classList.remove("is-drawing");
