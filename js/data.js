@@ -288,15 +288,13 @@ export const projects = [
   {
     id: "quadcopter",
     title: "Quadcopter",
-    subtitle: "Lightweighting a HawksWork F450 frame, plus a camera mount",
+    subtitle: "Lightweighting a HawksWork F450 frame",
     kind: "Team",
     icon: "drone",
-    thumb: "assets/quad/camera-mount-fixed.png",
-    views: [{ label: "Camera mount CAD", drawing: "assets/quad/camera-mount-fixed.png", note: "" }, { label: "Camera mount 3D", model: "camera-mount-fixed" }],
     org: "Columbia Robotics · Drones",
     role: "Frame modification and mechanical design",
     dates: "Sep 2026 – Present",
-    tags: ["Onshape", "3D printing", "F450", "Camera mount"],
+    tags: ["Onshape", "3D printing", "F450"],
     summary: "Modified a HawksWork F450 quadcopter frame in Onshape, starting from the existing frame, arm, and propeller CAD. I hollowed out the arms with a crisscross internal pattern to cut weight, and 3D printed a prototype arm and propellers to check fit and stiffness before the full build.",
     tasks: ["Reduce the weight of the F450 frame's arms, and settle fit and stiffness questions on printed hardware before the full build."],
     actions: [
@@ -305,14 +303,7 @@ export const projects = [
       "3D printed a prototype arm and propellers to check fit and stiffness.",
     ],
     results: ["Fit and stiffness were checked on printed hardware before the full build."],
-    specs: [["Base frame", "HawksWork F450"], ["CAD", "Onshape"], ["Modification", "Hollow arms, crisscross internal pattern"], ["Prototype", "Printed arm + props"], ["Camera mount", "Fixed 25° uptilt, TPU-isolated"]],
-    process: [
-      {
-        title: "Camera mount",
-        text: "A fixed-tilt mount at the nose. A printed base bolts under the frame through four TPU grommets that damp motor vibration. Two side cheeks clamp the camera on M3 pivot screws at a 25° uptilt, so the view stays level with the horizon while the quad pitches forward in flight. Switch to the Camera mount · 3D view above to rotate and explode it.",
-        images: [{ src: "assets/quad/camera-mount-fixed.png", caption: "Camera mount CAD (STEP render): printed base, TPU grommets, side cheeks, M3 pivots, camera" }],
-      },
-    ],
+    specs: [["Base frame", "HawksWork F450"], ["CAD", "Onshape"], ["Modification", "Hollow arms, crisscross internal pattern"], ["Prototype", "Printed arm + props"]],
   },
   {
     id: "roboglove",

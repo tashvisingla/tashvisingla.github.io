@@ -1,4 +1,4 @@
-import { person, experience, projects, skills, coursework } from "./data.js?v=20261212b";
+import { person, experience, projects, skills, coursework } from "./data.js?v=20261212c";
 import { icon } from "./icons.js";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -195,6 +195,7 @@ function openProject(id) {
   stopAnim();
   renderPage(p);
   curViews = viewsOf(p);
+  document.querySelector(".page__hero").classList.toggle("no-viewer", !curViews.length);
   showView(curViews[0]);
 }
 
