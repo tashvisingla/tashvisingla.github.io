@@ -1,4 +1,4 @@
-import { person, experience, projects, skills, coursework } from "./data.js?v=20261212a";
+import { person, experience, projects, skills, coursework } from "./data.js?v=20261212b";
 import { icon } from "./icons.js";
 
 const $ = (s, r = document) => r.querySelector(s);
