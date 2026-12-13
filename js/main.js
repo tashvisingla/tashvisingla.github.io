@@ -1,4 +1,4 @@
-import { person, experience, projects, skills, coursework } from "./data.js?v=20261212c";
+import { person, experience, projects, skills, coursework } from "./data.js?v=20261212d";
 import { icon } from "./icons.js";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -23,7 +23,7 @@ $("#titleblock").innerHTML = `
     <a class="tb__resume" href="${esc(person.resume)}" target="_blank" rel="noopener">Resume <b>PDF ↗</b></a></div>`;
 
 $("#about-text").textContent =
-  "I'm a mechanical engineering student at Columbia with a minor in aerospace. I design and build hardware that has to meet real requirements: a motor and spur gear actuator for the liquid-oxygen feed valve of a hybrid rocket engine, a lithium-sulfur battery pack that doubled energy density at the same weight, a tendon-driven hand exoskeleton for space suits, and a lightweighted quadcopter frame.";
+  "I'm a mechanical engineering student at Columbia with a minor in aerospace. I design and build hardware that has to meet real requirements: a motor and spur gear actuator for the liquid-oxygen feed valve of a hybrid rocket engine, a lithium-sulfur battery pack that doubled energy density at the same weight, a tendon-driven hand exoskeleton for space suits, and a modified, assembled F450 quadcopter.";
 
 $("#about-edu").innerHTML = `
   <p class="eyebrow">Education</p>
