@@ -280,3 +280,6 @@ figcaption { font: 400 12px/1.45 var(--mono); color: var(--ink-2); margin-top: 6
   .mrow { grid-template-columns: 30px 1fr 24px; }
   .mrow__sub, .mrow__tags { display: none; }
 }
+
+.page__hero.no-viewer .viewer { display: none; }
+.page__hero.no-viewer .page__side { border-top: 0; }
