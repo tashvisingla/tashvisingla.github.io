@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261212a" />
   <script type="importmap">
     {
       "imports": {
@@ -24,8 +24,8 @@
     <a class="nav__home" href="#top">T<span>S</span></a>
     <nav>
       <a href="#about">About</a>
-      <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -54,15 +54,15 @@
       </div>
     </section>
 
-    <section id="projects" class="section">
-      <h2 class="section__h"><span>02</span>Projects</h2>
-      <div class="filters" id="filters" role="tablist"></div>
-      <div id="project-grid"></div>
+    <section id="experience" class="section">
+      <h2 class="section__h"><span>02</span>Experience</h2>
+      <ol class="timeline" id="timeline"></ol>
     </section>
 
-    <section id="experience" class="section">
-      <h2 class="section__h"><span>03</span>Experience</h2>
-      <ol class="timeline" id="timeline"></ol>
+    <section id="projects" class="section">
+      <h2 class="section__h"><span>03</span>Projects</h2>
+      <div class="filters" id="filters" role="tablist"></div>
+      <div class="grid" id="project-grid"></div>
     </section>
 
     <section id="skills" class="section">
@@ -120,7 +120,6 @@
         </div>
         <aside class="page__side">
           <p id="d-summary"></p>
-          <div class="stats" id="d-stats" hidden></div>
           <div class="tags" id="d-tags"></div>
           <div class="parts" id="d-parts-wrap" hidden><p class="eyebrow">In this model · hover to highlight</p><ul id="d-parts"></ul></div>
           <p class="detail__note mono" id="d-note"></p>
@@ -136,6 +135,6 @@
 
   <div class="lightbox" id="lightbox" hidden><img alt="" /><p></p></div>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=20261212a"></script>
 </body>
 </html>
