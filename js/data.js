@@ -123,9 +123,9 @@ export const projects = [
     subtitle: "Motor selection and spur gear ratio for a LOX hybrid rocket feed valve",
     kind: "Team",
     icon: "valve",
-    thumb: "assets/ereg/assembly-cad.png",
+    thumb: "assets/ereg/assembly-cad.png?v=2",
     views: [
-      { label: "Assembly", drawing: "assets/ereg/assembly-cad.png", note: "" },
+      { label: "Assembly", drawing: "assets/ereg/assembly-cad.png?v=2", note: "" },
       { label: "Motor", drawing: "assets/ereg/motor-cad.png", note: "" },
       { label: "Valve", drawing: "assets/ereg/valve-cad.png", note: "" },
     ],
@@ -187,7 +187,7 @@ export const projects = [
       {
         title: "5 · Assembly and couplers",
         text: "The assembly is a top and bottom plate (6061 aluminum, waterjet cut with milled counterbores) that hold the components in place, with McMaster standoffs connecting the valve to the bottom plate and the plates to each other. The small pinion sits on the motor and the larger gear on the valve stem. A flange-hub coupler screws into the motor, and the valve coupler uses a keyway to the gear, a retaining ring, and a set screw that seats on the flat of the valve stem. Because backlash in the gears and couplers means motor position is not valve position, the team chose an RLS AksIM-4 absolute magnetic encoder to track the valve stem directly.",
-        images: [{ src: "assets/ereg/assembly-cad.png", caption: "eReg actuator assembly CAD: plate, spur gears, standoffs, valve, motor, and encoder" }],
+        images: [{ src: "assets/ereg/assembly-cad.png?v=2", caption: "eReg actuator assembly CAD: plate, spur gears, standoffs, valve, motor, and encoder" }],
       },
     ],
   },
